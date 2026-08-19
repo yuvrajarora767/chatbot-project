@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova // conversational lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">N</span><span>NOVA</span></a>
+      <div class="topbar-actions"><button class="new-chat" id="new-chat" type="button">NEW CHAT <span>+</span></button><div class="status"><span class="status-dot" id="status-dot"></span><span id="status-label">CHECKING / LOCAL</span></div></div>
+    </header>
+
+    <section class="intro">
+      <p class="kicker">PYTHON NLP LAB / 001</p>
+      <h1>A little intelligence,<br><em>in conversation.</em></h1>
+      <p class="lede">A ChatterBot-powered assistant with NLTK and spaCy under the hood. Ask a question, test an idea, or simply say hello.</p>
+    </section>
+
+    <section class="chat-layout" aria-label="Chat with Nova">
+      <div class="chat-panel">
+        <div class="panel-header"><span>LIVE TRANSCRIPT</span><span id="message-count">01 MESSAGE</span></div>
+        <div class="messages" id="messages" aria-live="polite">
+          <article class="message bot-message"><div class="avatar">N</div><div><p class="message-meta">NOVA / NOW</p><p class="message-copy">Hello. I am Nova. What would you like to talk about?</p></div></article>
+        </div>
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="message-input">Message Nova</label>
+          <input id="message-input" name="message" maxlength="500" autocomplete="off" placeholder="Type your message..." required>
+          <button type="submit" aria-label="Send message"><span>↗</span></button>
+        </form>
+      </div>
+      <aside class="side-panel">
+        <div class="side-block"><p class="side-label">SUGGESTED PROMPTS</p><button class="prompt" data-prompt="What can you do?">What can you do? <span>↗</span></button><button class="prompt" data-prompt="Tell me about movies">Tell me about movies <span>↗</span></button><button class="prompt" data-prompt="How are you?">How are you? <span>↗</span></button></div>
+        <div class="side-block tech-block"><p class="side-label">SYSTEM NOTES</p><p>Responses are generated locally. Add Cornell Movie-Dialogs data to expand Nova's conversational memory.</p><div class="stack"><span>PYTHON</span><span>CHATTERBOT</span><span>NLTK</span><span>SPACY</span></div></div>
+      </aside>
+    </section>
+    <footer><span>BUILD 2026.08</span><span>CONVERSATIONS ARE PRIVATE BY DEFAULT</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
